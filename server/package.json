@@ -11,11 +11,15 @@
     "seed": "node prisma/seed.js"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.5",
     "@fastify/cors": "^10.0.2",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/rate-limit": "^11.3.0",
     "@prisma/client": "^6.19.3",
     "argon2": "^0.45.2",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",
-    "prisma": "^6.19.3"
+    "prisma": "^6.19.3",
+    "zod": "^4.6.7"
   }
 }
