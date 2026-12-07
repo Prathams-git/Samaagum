@@ -54,7 +54,7 @@ export function DesignPage() {
       {/* Ambient top orange radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[340px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(240,97,7,0.18),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[340px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(240,97,7,0.18),transparent_70%)]"
       />
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">

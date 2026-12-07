@@ -7,22 +7,22 @@ import {
   QrCode,
   Sparkles,
   Ticket,
-  TrendingUp,
   Users,
 } from 'lucide-react';
 import { Reveal, SectionHeading } from '../motion/Reveal.jsx';
 import { Badge } from '../ui/badge.jsx';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card.jsx';
 
-const CHAT_ROOM_ITEMS = [
-  { name: 'Robotics General', meta: 'Active members' },
-  { name: 'Event Ticket Desk', meta: 'Verified pass holders' },
-  { name: 'Host Announcements', meta: 'Broadcasts' },
-  { name: 'Volunteer Crew', meta: 'Door check-in' },
+const AI_DRAFT_ITEMS = [
+  { name: 'Event title & schedule', meta: 'Parsed from 1 sentence' },
+  { name: 'Venue & seat capacity', meta: 'Auto-structured' },
+  { name: 'Free / Early-Bird / VIP', meta: 'Paise tiers ready' },
+  { name: 'Host review & publish', meta: 'Editable draft' },
 ];
 
 /**
  * C7: Bento grid with 40px rise (stagger 120ms) and inner card micro-animations.
+ * Contains zero invented business metrics (DESIGN.md section 6).
  */
 export function BentoGrid() {
   const prefersReduced = useReducedMotion();
@@ -88,14 +88,14 @@ export function BentoGrid() {
           </Card>
         </Reveal>
 
-        {/* Card (b): Sparkline that draws itself */}
+        {/* Card (b): Sparkline that draws itself (no fake metrics) */}
         <Reveal from="up" distance={40} delay={0.12} className="h-full">
           <Card className="h-full flex flex-col justify-between">
             <CardHeader className="pb-4">
               <CardTitle className="text-lg">Public &amp; Private Clubs</CardTitle>
               <CardDescription>
-                Run open campus societies or approval-gated guilds with instant member and host
-                roles.
+                Run open campus societies or approval-gated guilds with clear member, host, and
+                admin roles.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -103,12 +103,9 @@ export function BentoGrid() {
                 <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.06em] text-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-accent" strokeWidth={1.75} />
-                    <span>Membership (Sample)</span>
+                    <span>Role Access</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-success tabular-nums">
-                    <TrendingUp className="w-3 h-3" strokeWidth={2} />
-                    <span>+14.8%</span>
-                  </span>
+                  <span className="text-[11px] text-accent-soft">DB verified</span>
                 </div>
                 <div className="flex items-end justify-between gap-3">
                   <div className="flex items-center gap-1.5">
@@ -178,64 +175,67 @@ export function BentoGrid() {
 
               {/* Floating icon tile (4px over 4s) */}
               <div className="float-4px relative z-10 mt-12 h-16 w-16 rounded-[18px] border border-accent/55 bg-[#15141a] text-foreground flex items-center justify-center shadow-[0_0_32px_rgba(240,97,7,0.45)]">
-                <Sparkles className="w-7 h-7 text-accent-soft" strokeWidth={1.75} />
+                <QrCode className="w-7 h-7 text-accent-soft" strokeWidth={1.75} />
               </div>
             </div>
 
             <CardHeader className="pt-6">
               <div className="flex items-center justify-between gap-2">
-                <CardTitle className="text-lg">AI Event Assistant</CardTitle>
-                <Badge variant="accent">Gemini API</Badge>
+                <CardTitle className="text-lg">Rotating 30s QR Passes</CardTitle>
+                <Badge variant="accent">HMAC-SHA256</Badge>
               </div>
               <CardDescription>
-                Turn one plain-English sentence into a complete event draft with schedule, capacity,
-                and ticket tiers ready for host review.
+                Each pass generates a fresh QR code every 30 seconds so screenshots cannot be reused
+                at the door, scanned straight from a host&apos;s phone camera.
               </CardDescription>
             </CardHeader>
           </Card>
         </Reveal>
 
-        {/* Card (d): Wide card with 2 twinkling sparkles + list items fading in one by one */}
+        {/* Card (d): Wide AI card with 2 twinkling sparkles + list items fading in one by one */}
         <Reveal from="up" distance={40} delay={0.36} className="h-full md:col-span-2">
           <Card className="h-full grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
             <CardHeader className="sm:col-span-5 flex flex-col justify-between">
               <div className="space-y-2">
-                <CardTitle className="text-lg">Live Club &amp; Event Chat</CardTitle>
+                <div className="flex items-center gap-2">
+                  <CardTitle className="text-lg">AI Event Assistant</CardTitle>
+                  <Badge variant="accent">Gemini</Badge>
+                </div>
                 <CardDescription>
-                  Socket.IO rooms restricted strictly to active club members and verified ticket
-                  holders.
+                  Describe an event in one plain sentence and get a structured draft with schedule,
+                  capacity, and ticket tiers ready to review.
                 </CardDescription>
               </div>
 
               <div className="pt-4 flex items-center gap-2 text-xs text-muted">
-                <MessageSquare className="w-4 h-4 text-accent" strokeWidth={1.75} />
-                <span>Server-checked room membership</span>
+                <Sparkles className="w-4 h-4 text-accent" strokeWidth={1.75} />
+                <span>One-sentence event drafting</span>
               </div>
             </CardHeader>
 
             <CardContent className="sm:col-span-7 pt-6 sm:pl-0 flex items-center">
               <div className="relative w-full rounded-[16px] border border-border bg-[#0b0a0e] p-4 flex items-center justify-between gap-4">
                 <ul className="space-y-2 flex-1 min-w-0">
-                  {CHAT_ROOM_ITEMS.map((room, idx) =>
+                  {AI_DRAFT_ITEMS.map((item, idx) =>
                     prefersReduced ? (
                       <li
-                        key={room.name}
+                        key={item.name}
                         className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised/80 px-3 py-1.5 text-xs"
                       >
-                        <span className="font-medium text-foreground truncate">{room.name}</span>
-                        <span className="text-[11px] text-muted shrink-0">{room.meta}</span>
+                        <span className="font-medium text-foreground truncate">{item.name}</span>
+                        <span className="text-[11px] text-muted shrink-0">{item.meta}</span>
                       </li>
                     ) : (
                       <motion.li
-                        key={room.name}
+                        key={item.name}
                         initial={{ opacity: 0, y: 8 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.45, delay: 0.15 + idx * 0.1, ease: 'easeOut' }}
                         className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised/80 px-3 py-1.5 text-xs"
                       >
-                        <span className="font-medium text-foreground truncate">{room.name}</span>
-                        <span className="text-[11px] text-muted shrink-0">{room.meta}</span>
+                        <span className="font-medium text-foreground truncate">{item.name}</span>
+                        <span className="text-[11px] text-muted shrink-0">{item.meta}</span>
                       </motion.li>
                     )
                   )}
@@ -258,26 +258,26 @@ export function BentoGrid() {
           </Card>
         </Reveal>
 
-        {/* Card 5: Rotating 30s QR Passes */}
+        {/* Card 5: Live Club & Event Chat */}
         <Reveal from="up" distance={40} delay={0.48} className="h-full">
           <Card className="h-full flex flex-col justify-between">
             <CardHeader className="pb-4">
-              <CardTitle className="text-lg">Rotating 30s QR Passes</CardTitle>
+              <CardTitle className="text-lg">Live Club &amp; Event Chat</CardTitle>
               <CardDescription>
-                Each ticket renders an HMAC code that rotates every 30 seconds so screenshots cannot
-                be reused at the door.
+                Socket.IO rooms accessible strictly to active club members and verified ticket
+                holders.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="rounded-[14px] border border-border bg-[#0b0a0e] p-3.5 flex items-center justify-between gap-3">
                 <div className="h-11 w-11 rounded-[12px] border border-accent/45 bg-accent/15 flex items-center justify-center shadow-[0_0_24px_-4px_rgba(240,97,7,0.5)]">
-                  <QrCode className="w-5 h-5 text-accent" strokeWidth={1.75} />
+                  <MessageSquare className="w-5 h-5 text-accent" strokeWidth={1.75} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-foreground">HMAC-SHA256</p>
-                  <p className="text-[11px] text-muted">30-second rotating window</p>
+                  <p className="text-xs font-medium text-foreground">Socket.IO Rooms</p>
+                  <p className="text-[11px] text-muted">Club &amp; ticket gated</p>
                 </div>
-                <Badge variant="success">Verified</Badge>
+                <Badge variant="success">Live</Badge>
               </div>
             </CardContent>
           </Card>

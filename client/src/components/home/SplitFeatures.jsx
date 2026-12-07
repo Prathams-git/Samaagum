@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, CreditCard, QrCode, ShieldCheck } from 'lucide-react';
-import { Reveal } from '../motion/Reveal.jsx';
+import { Reveal, SectionHeading } from '../motion/Reveal.jsx';
 import { Badge } from '../ui/badge.jsx';
 import { Button } from '../ui/button.jsx';
 
@@ -53,8 +53,9 @@ function StaggeredChecklist({ items }) {
 }
 
 /**
- * C9: Alternating feature rows.
- * Text rises 40px, checklist items stagger 80ms, opposite visual rises 60px (scale 0.96 -> 1) 150ms later,
+ * C8 + C9: Alternating feature rows.
+ * Section headings light up (opacity 0.15 -> 1, y 24 -> 0, 700ms; subtitle +120ms),
+ * text rises 40px, checklist items stagger 80ms, opposite visual rises 60px (scale 0.96 -> 1) 150ms later,
  * and the tilted orange card floats 6px over 5s.
  */
 export function SplitFeatures() {
@@ -106,12 +107,12 @@ export function SplitFeatures() {
                 >
                   <div className="flex items-center justify-between text-[11px] text-muted pb-3 border-b border-border">
                     <span>Events &middot; Check-in</span>
-                    <span>Sample data</span>
+                    <span>Live scanner</span>
                   </div>
                   <div className="h-20" />
                 </div>
 
-                {/* Tilted orange card floating 6px over 5s */}
+                {/* Tilted orange card floating 6px over 5s (no fake business metrics) */}
                 <div className="float-6px relative -mt-16 mx-auto max-w-[280px]">
                   <div
                     className="rounded-[16px] border border-[#ffb085]/50 bg-gradient-to-br from-[#f06107] via-[#f06107] to-[#c94700] p-4 text-[#07080d] shadow-[0_20px_56px_-8px_rgba(240,97,7,0.75)]"
@@ -127,8 +128,8 @@ export function SplitFeatures() {
                     </div>
                     <div className="mt-3 flex items-end justify-between">
                       <div>
-                        <p className="text-[11px] font-medium opacity-85">Check-in Rate (Sample)</p>
-                        <p className="text-2xl font-bold tracking-tight tabular-nums">94.2%</p>
+                        <p className="text-[11px] font-medium opacity-85">Door Verification</p>
+                        <p className="text-lg font-bold tracking-tight">HMAC-SHA256</p>
                       </div>
                       <QrCode className="w-8 h-8 opacity-90" strokeWidth={1.75} />
                     </div>
@@ -140,18 +141,13 @@ export function SplitFeatures() {
         </motion.div>
 
         <Reveal from="up" distance={40} className="lg:col-span-6 space-y-6">
-          <div className="space-y-3">
-            <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-accent-soft">
-              Trusted by design
-            </p>
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium tracking-[-0.02em] leading-[1.12] text-foreground">
-              Server-verified from login to door check-in
-            </h2>
-            <p className="text-base text-muted leading-relaxed">
-              Every action is checked against PostgreSQL on the server—capacity, ticket prices, club
-              membership, and account suspension—never trusting the browser alone.
-            </p>
-          </div>
+          <SectionHeading
+            align="left"
+            eyebrow="Trusted by design"
+            title="Server-verified from login to door check-in"
+            subtitle="Every action is checked against PostgreSQL on the server—capacity, ticket prices, club membership, and account suspension—never trusting the browser alone."
+            className="max-w-none"
+          />
 
           <div>
             <a href="#tickets">
@@ -168,18 +164,13 @@ export function SplitFeatures() {
       {/* Row 2: Text Left, Visual Right (Alternating side) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <Reveal from="up" distance={40} className="lg:col-span-6 lg:order-1 order-2 space-y-6">
-          <div className="space-y-3">
-            <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-accent-soft">
-              Idempotent Payments &amp; Ledger
-            </p>
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium tracking-[-0.02em] leading-[1.12] text-foreground">
-              Double-entry accounting built for club treasurers
-            </h2>
-            <p className="text-base text-muted leading-relaxed">
-              Razorpay test payments verify server-side signatures before issuing a ticket, and every
-              rupee moves as balanced DEBIT and CREDIT rows that cannot be overwritten.
-            </p>
-          </div>
+          <SectionHeading
+            align="left"
+            eyebrow="Idempotent Payments & Ledger"
+            title="Double-entry accounting built for club treasurers"
+            subtitle="Razorpay test payments verify server-side signatures before issuing a ticket, and every rupee moves as balanced DEBIT and CREDIT rows that cannot be overwritten."
+            className="max-w-none"
+          />
 
           <StaggeredChecklist items={LEDGER_CHECKS} />
         </Reveal>
@@ -199,23 +190,27 @@ export function SplitFeatures() {
                 <CreditCard className="w-4 h-4 text-accent" strokeWidth={1.75} />
                 <span>Append-Only Ledger</span>
               </div>
-              <Badge variant="accent">Sample data</Badge>
+              <Badge variant="accent">Double-Entry</Badge>
             </div>
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between rounded-[14px] border border-border bg-surface-raised px-4 py-3 text-sm">
                 <div>
-                  <p className="font-medium text-foreground">DEBIT · Buyer Checkout</p>
-                  <p className="text-xs text-muted">Idempotent Razorpay Payment ID</p>
+                  <p className="font-medium text-foreground">DEBIT &middot; Buyer Checkout</p>
+                  <p className="text-xs text-muted">Unique Razorpay payment ID</p>
                 </div>
-                <span className="font-semibold text-accent-soft tabular-nums">19,900 paise</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-accent-soft">
+                  Integer paise
+                </span>
               </div>
               <div className="flex items-center justify-between rounded-[14px] border border-border bg-surface-raised px-4 py-3 text-sm">
                 <div>
-                  <p className="font-medium text-foreground">CREDIT · Club Event Pool</p>
-                  <p className="text-xs text-muted">Balanced same-transaction row</p>
+                  <p className="font-medium text-foreground">CREDIT &middot; Club Event Pool</p>
+                  <p className="text-xs text-muted">Balanced transactionId row</p>
                 </div>
-                <span className="font-semibold text-success tabular-nums">19,900 paise</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-success">
+                  Immutable row
+                </span>
               </div>
             </div>
           </div>

@@ -8,8 +8,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 export function HeroSun() {
   const prefersReduced = useReducedMotion();
   const { scrollY } = useScroll();
-  // Moves downward relative to its scrolling parent at half scroll speed over first 600px
-  const parallaxY = useTransform(scrollY, [0, 600], [0, 240]);
+  // C3: Moves downward relative to its scrolling parent at half scroll speed over first 600px
+  const parallaxY = useTransform(scrollY, [0, 600], [0, 300]);
 
   return (
     <div
@@ -30,7 +30,7 @@ export function HeroSun() {
           transition={
             prefersReduced
               ? { duration: 0 }
-              : { duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }
+              : { duration: 0.9, delay: 0.6, ease: 'easeOut' }
           }
           className="relative w-full h-full rounded-full"
         >
@@ -42,26 +42,27 @@ export function HeroSun() {
             }}
           />
 
-          {/* Layer 2: Asymmetric rim light (silver-white left -> bright orange-peach upper-right) */}
+          {/* Layer 2: Asymmetric rim light (silver-white left -> brightest orange-white at upper-right -> hot orange) */}
           <div
             className="absolute inset-0 rounded-full"
             style={{
               background:
-                'conic-gradient(from 0deg, #fff5ec 0deg, #ffb485 14deg, #f1905b 26deg, #f06107 44deg, rgba(240,97,7,0.22) 66deg, transparent 88deg, transparent 275deg, rgba(203,213,225,0.28) 304deg, rgba(226,232,240,0.82) 334deg, #f8fafc 350deg, #fff5ec 360deg)',
+                'conic-gradient(from 0deg, #fff5ec 0deg, #ffe0c7 10deg, #ffb485 18deg, #f1905b 28deg, #f06107 46deg, rgba(240,97,7,0.22) 68deg, transparent 88deg, transparent 274deg, rgba(203,213,225,0.24) 302deg, rgba(226,232,240,0.78) 332deg, #f1f5f9 348deg, #fff5ec 360deg)',
               WebkitMaskImage:
-                'linear-gradient(90deg, transparent 5%, rgba(0,0,0,0.85) 26%, #000 50%, rgba(0,0,0,0.92) 74%, transparent 95%)',
+                'linear-gradient(90deg, transparent 6%, rgba(0,0,0,0.85) 26%, #000 50%, rgba(0,0,0,0.94) 74%, transparent 94%)',
               maskImage:
-                'linear-gradient(90deg, transparent 5%, rgba(0,0,0,0.85) 26%, #000 50%, rgba(0,0,0,0.92) 74%, transparent 95%)',
+                'linear-gradient(90deg, transparent 6%, rgba(0,0,0,0.85) 26%, #000 50%, rgba(0,0,0,0.94) 74%, transparent 94%)',
+              boxShadow: '0 -8px 36px 2px rgba(241, 144, 91, 0.22)',
             }}
           />
 
-          {/* Layer 3: Dark body circle shifted down 16px so Layer 2 shows as a 16px tapering crescent */}
+          {/* Layer 3: Dark body circle shifted down ~14px so Layer 2 shows only as a tapering crescent */}
           <div
             className="absolute inset-0 rounded-full"
             style={{
-              transform: 'translateY(16px)',
+              transform: 'translateY(14px)',
               background:
-                'radial-gradient(620px 120px at 54% 0px, rgba(240, 97, 7, 0.22), rgba(241, 144, 91, 0.08) 45%, var(--background) 100%), var(--background)',
+                'radial-gradient(640px 120px at 56% 0px, rgba(240, 97, 7, 0.22), rgba(241, 144, 91, 0.08) 45%, var(--background) 100%), var(--background)',
             }}
           />
         </motion.div>

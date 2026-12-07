@@ -57,20 +57,18 @@ export function Navbar() {
   };
 
   return (
-    <header
+    <motion.header
+      initial={prefersReduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={
+        prefersReduced
+          ? { duration: 0 }
+          : { duration: 0.4, delay: isHome ? 0.3 : 0, ease: 'easeOut' }
+      }
       className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border bg-[rgba(7,8,13,0.7)] backdrop-blur-md"
       style={{ transform: 'translateZ(0)' }}
     >
-      <motion.div
-        initial={prefersReduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={
-          prefersReduced
-            ? { duration: 0 }
-            : { duration: 0.4, delay: isHome ? 0.3 : 0, ease: 'easeOut' }
-        }
-        className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6"
-      >
+      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
         {/* Left: Wordmark (single element, no duplicate/layout animation) */}
         <Link
           to="/"
@@ -152,7 +150,7 @@ export function Navbar() {
             )}
           </Button>
         </div>
-      </motion.div>
+      </div>
 
       {/* Mobile menu drawer */}
       {mobileOpen && (
@@ -198,6 +196,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 }

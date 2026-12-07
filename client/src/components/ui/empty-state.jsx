@@ -21,7 +21,10 @@ export function EmptyState({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-4 h-24 w-48 -translate-x-1/2 rounded-full bg-accent/15 blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-0 h-32 w-64 -translate-x-1/2 rounded-full"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(240, 97, 7, 0.14), transparent 70%)',
+        }}
       />
       <div className="relative z-10 flex flex-col items-center">
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[14px] border border-border bg-surface-raised text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">

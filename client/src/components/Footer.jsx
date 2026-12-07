@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { cn } from '../lib/utils.js';
 
 const FOOTER_COLUMNS = [
   {
@@ -38,55 +39,71 @@ const FOOTER_COLUMNS = [
   },
 ];
 
-export function Footer() {
+/**
+ * C13: Curtain-reveal footer (fixed bottom-0 z-0 when `curtain` is true).
+ * Includes a large Samaagum headline and 4 link columns.
+ */
+export const Footer = React.forwardRef(function Footer({ curtain = false, className }, ref) {
   return (
-    <footer id="contact" className="border-t border-border bg-background">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Brand column */}
-          <div className="lg:col-span-4 space-y-4">
+    <footer
+      ref={ref}
+      id="contact"
+      className={cn(
+        'border-t border-border bg-[#07080d]',
+        curtain && 'fixed bottom-0 left-0 right-0 z-0',
+        className
+      )}
+    >
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+        {/* Large headline + wordmark row */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-8">
+          <div className="space-y-2 max-w-2xl">
             <Link
               to="/"
-              className="inline-flex items-baseline gap-1 text-xl font-semibold tracking-tight text-foreground"
+              className="inline-flex items-baseline gap-1 text-lg font-semibold tracking-tight text-foreground"
             >
               <span>Samaagum</span>
-              <span className="inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
             </Link>
-            <p className="text-sm text-muted leading-relaxed max-w-xs">
-              One dark-first workspace for college clubs, ticketed events, rotating QR check-ins,
-              live chat, and automatic attendee reminders.
-            </p>
+            <h2 className="text-[clamp(1.6rem,3.4vw,2.5rem)] font-medium tracking-[-0.025em] leading-[1.1] text-foreground">
+              Transform your clubs and campus events.
+            </h2>
           </div>
 
-          {/* 4 link columns */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
-            {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title} className="space-y-3">
-                <h3 className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">
-                  {col.title}
-                </h3>
-                <ul className="space-y-2.5 text-sm">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        to={link.to}
-                        className="text-muted hover:text-foreground transition-colors duration-200"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <p className="text-xs sm:text-sm text-muted max-w-xs leading-relaxed">
+            One unified workspace for club memberships, Razorpay tickets, 30s QR passes, live chat,
+            and timed reminders.
+          </p>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
+        {/* 4 link columns */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title} className="space-y-3">
+              <h3 className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">
+                {col.title}
+              </h3>
+              <ul className="space-y-2 text-sm">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="link-underline inline-block py-0.5 text-muted hover:text-foreground transition-colors duration-200"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
           <p>Samaagum &middot; Unified Clubs, Events &amp; Ticketing</p>
           <p>Built with httpOnly cookie auth, double-entry ledger, and 30s rotating QR passes.</p>
         </div>
       </div>
     </footer>
   );
-}
+});
