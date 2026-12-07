@@ -87,33 +87,54 @@ function QuickActionTile({ tile, user }) {
   const content = (
     <Card
       className={cn(
-        'h-full p-5 flex flex-col justify-between gap-4 transition-[transform,border-color,opacity] duration-200',
+        'h-full p-5 flex flex-col justify-between gap-4 transition-[transform,border-color,background-color] duration-200',
         tile.enabled
           ? 'cursor-pointer hover:-translate-y-[1px] hover:border-border-strong'
-          : 'opacity-60 cursor-not-allowed hover:border-border'
+          : 'cursor-not-allowed bg-[#0d0c11] hover:border-border'
       )}
       aria-disabled={!tile.enabled ? 'true' : undefined}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-border-strong bg-surface-raised text-accent">
-          <Icon className="w-5 h-5" strokeWidth={1.75} />
+        <div
+          className={cn(
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-border-strong bg-surface-raised',
+            tile.enabled ? 'text-accent' : 'text-accent-soft/85'
+          )}
+        >
+          <Icon className="w-[22px] h-[22px]" strokeWidth={1.75} />
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-1.5">
-          {isHostOnly && <Badge variant="host">Hosts</Badge>}
-          {!tile.enabled && <Badge variant="neutral">Soon</Badge>}
+          {isHostOnly && (
+            <Badge
+              variant="host"
+              className="text-[12px] font-medium px-2.5 py-0.5 border-[#f06107]/45 bg-[#f06107]/20 text-[#ffb085]"
+            >
+              Hosts
+            </Badge>
+          )}
+          {!tile.enabled && (
+            <Badge
+              variant="neutral"
+              className="text-[12px] font-medium px-2.5 py-0.5 border-white/15 bg-[#1b1a23] text-[#c8cad4]"
+            >
+              Soon
+            </Badge>
+          )}
         </div>
       </div>
 
       <div className="flex items-end justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <h3 className="text-base font-medium tracking-tight text-foreground">{tile.title}</h3>
-          <p className="text-xs text-muted leading-relaxed line-clamp-2">{tile.description}</p>
+        <div className="min-w-0 space-y-1.5">
+          <h3 className="text-[17px] font-semibold leading-snug tracking-tight text-[#f5f5f7]">
+            {tile.title}
+          </h3>
+          <p className="text-[14px] leading-relaxed text-[#a0a2ad]">{tile.description}</p>
         </div>
         <ArrowRight
           className={cn(
-            'w-4 h-4 shrink-0 transition-transform duration-200',
-            tile.enabled ? 'text-accent-soft group-hover:translate-x-0.5' : 'text-muted/60'
+            'w-4 h-4 shrink-0 mb-0.5 transition-transform duration-200',
+            tile.enabled ? 'text-accent-soft group-hover:translate-x-0.5' : 'text-[#a0a2ad]/70'
           )}
           strokeWidth={1.75}
         />
@@ -135,9 +156,11 @@ function QuickActionTile({ tile, user }) {
 }
 
 /**
- * D: Framed Quick Actions panel replacing the old fake-metrics dashboard mockup.
- * - C4: scroll-linked 3D tilt (rotateX 20deg -> 0deg, scale 0.92 -> 1, opacity 0.6 -> 1)
- * - Overlaps the lower part of the visible HeroSun disc and has a 1px orange-to-transparent top border.
+ * D: Solid, opaque Quick Actions panel replacing the old fake-metrics dashboard mockup.
+ * - Opaque background gradient (#0f0e11 -> #0b0a0e) and z-20 above HeroSun (z-0) so the sun never shows through.
+ * - C4: scroll-linked 3D tilt (rotateX 20deg -> 0deg, scale 0.92 -> 1) on the solid shell,
+ *   and opacity 0.6 -> 1 on the inner content wrapper so the panel background remains 100% opaque.
+ * - Has a 1px orange-to-transparent top border and overlaps the lower part of the visible HeroSun disc.
  */
 export function HeroMockup({ scrollLinked = true }) {
   const { user } = useAuth();
@@ -151,23 +174,22 @@ export function HeroMockup({ scrollLinked = true }) {
 
   const rotateX = useTransform(scrollYProgress, [0, 1], [20, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
   const useTilt = scrollLinked && !prefersReduced;
 
   return (
     <div
       ref={containerRef}
-      className="relative z-10 w-full"
+      className="relative z-20 mx-auto w-full max-w-[1000px]"
       style={useTilt ? { perspective: 1200 } : undefined}
     >
       <motion.div
-        style={
-          useTilt
-            ? { rotateX, scale, opacity, transformStyle: 'preserve-3d' }
-            : undefined
-        }
-        className="relative rounded-[22px] border border-border-strong bg-[linear-gradient(180deg,#131218_0%,#09080c_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_90px_-24px_rgba(0,0,0,0.98)] overflow-hidden"
+        style={{
+          background: 'linear-gradient(180deg, #0f0e11 0%, #0b0a0e 100%)',
+          ...(useTilt ? { rotateX, scale, transformStyle: 'preserve-3d' } : {}),
+        }}
+        className="relative isolate rounded-[20px] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_90px_-24px_rgba(0,0,0,0.98)] overflow-hidden"
       >
         {/* Requirement A: 1px top border with orange-to-transparent gradient */}
         <div
@@ -179,79 +201,90 @@ export function HeroMockup({ scrollLinked = true }) {
           }}
         />
 
-        {/* Welcome header row (no duplicate Samaagum wordmark) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-border bg-[#0b0a0e]">
-          <div className="flex items-center gap-3 text-left">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-accent/35 bg-accent/15 text-accent">
-              <Ticket className="w-4 h-4" strokeWidth={1.75} />
-            </span>
-            <div>
-              <h2 className="text-base sm:text-lg font-medium tracking-tight text-foreground">
-                {user ? `Welcome, ${user.name}` : 'Welcome'}
-              </h2>
-              <p className="text-xs text-muted">Quick Actions &middot; Choose a workspace flow</p>
+        <motion.div style={useTilt ? { opacity: contentOpacity } : undefined}>
+          {/* Welcome header row (no duplicate Samaagum wordmark) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-border bg-[#0f0e11]">
+            <div className="flex items-center gap-3 text-left">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] border border-accent/35 bg-accent/15 text-accent">
+                <Ticket className="w-[22px] h-[22px]" strokeWidth={1.75} />
+              </span>
+              <div>
+                <h2 className="text-[20px] font-semibold tracking-tight text-[#f5f5f7]">
+                  {user ? `Welcome, ${user.name}` : 'Welcome'}
+                </h2>
+                <p className="text-[13px] text-[#a0a2ad]">
+                  Quick Actions &middot; Choose a workspace flow
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {user ? (
+                <Badge variant={user.role.toLowerCase()} className="text-[13px]">
+                  {user.role}
+                </Badge>
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="text-[13px] border-white/15 text-[#c8cad4] bg-[#15141a]"
+                >
+                  Quick Actions
+                </Badge>
+              )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {user ? (
-              <Badge variant={user.role.toLowerCase()}>{user.role}</Badge>
-            ) : (
-              <Badge variant="outline">Quick Actions</Badge>
-            )}
-          </div>
-        </div>
+          {/* Panel body: 6 Quick Action tiles (3 cols desktop, 2 tablet, 1 phone) + 2 EmptyState lists */}
+          <div className="p-5 sm:p-7 space-y-6 text-left">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {QUICK_ACTION_TILES.map((tile) => (
+                <QuickActionTile key={tile.id} tile={tile} user={user} />
+              ))}
+            </div>
 
-        {/* Panel body: 6 Quick Action tiles + 2 compact EmptyState lists */}
-        <div className="p-5 sm:p-7 space-y-6 text-left">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {QUICK_ACTION_TILES.map((tile) => (
-              <QuickActionTile key={tile.id} tile={tile} user={user} />
-            ))}
-          </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <CardTitle className="text-base text-[#f5f5f7]">Upcoming events</CardTitle>
+                    <Calendar className="w-4 h-4 text-accent" strokeWidth={1.75} />
+                  </div>
+                  <CardDescription className="text-[13px] text-[#a0a2ad]">
+                    Published campus events will appear here automatically.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <EmptyState
+                    icon={Calendar}
+                    title="No events yet. Create the first one."
+                    description="Once hosts publish events, upcoming schedules and ticket tiers will list here."
+                    className="py-6"
+                  />
+                </CardContent>
+              </Card>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-base">Upcoming events</CardTitle>
-                  <Calendar className="w-4 h-4 text-accent" strokeWidth={1.75} />
-                </div>
-                <CardDescription className="text-xs">
-                  Published campus events will appear here automatically.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <EmptyState
-                  icon={Calendar}
-                  title="No events yet. Create the first one."
-                  description="Once hosts publish events, upcoming schedules and ticket tiers will list here."
-                  className="py-6"
-                />
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-base">Popular clubs</CardTitle>
-                  <Users className="w-4 h-4 text-accent" strokeWidth={1.75} />
-                </div>
-                <CardDescription className="text-xs">
-                  Public and private campus clubs open for discovery.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <EmptyState
-                  icon={Users}
-                  title="No clubs yet. Create the first one."
-                  description="Active clubs and societies will appear here as soon as hosts launch them."
-                  className="py-6"
-                />
-              </CardContent>
-            </Card>
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <CardTitle className="text-base text-[#f5f5f7]">Popular clubs</CardTitle>
+                    <Users className="w-4 h-4 text-accent" strokeWidth={1.75} />
+                  </div>
+                  <CardDescription className="text-[13px] text-[#a0a2ad]">
+                    Public and private campus clubs open for discovery.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <EmptyState
+                    icon={Users}
+                    title="No clubs yet. Create the first one."
+                    description="Active clubs and societies will appear here as soon as hosts launch them."
+                    className="py-6"
+                  />
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );

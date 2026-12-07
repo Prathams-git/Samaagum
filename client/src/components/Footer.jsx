@@ -70,7 +70,7 @@ export const Footer = React.forwardRef(function Footer({ curtain = false, classN
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-muted max-w-xs leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-[#a0a2ad] max-w-xs leading-relaxed">
             One unified workspace for club memberships, Razorpay tickets, 30s QR passes, live chat,
             and timed reminders.
           </p>
@@ -99,7 +99,7 @@ export const Footer = React.forwardRef(function Footer({ curtain = false, classN
           ))}
         </div>
 
-        <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
+        <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px] text-[#a0a2ad]">
           <p>Samaagum &middot; Unified Clubs, Events &amp; Ticketing</p>
           <p>Built with httpOnly cookie auth, double-entry ledger, and 30s rotating QR passes.</p>
         </div>

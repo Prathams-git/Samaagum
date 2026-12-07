@@ -116,7 +116,7 @@ export function Navbar() {
                 size="sm"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="text-xs"
+                className="text-[13px]"
               >
                 <LogOut className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>{loggingOut ? 'Signing out...' : 'Logout'}</span>

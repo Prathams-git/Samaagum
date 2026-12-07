@@ -14,7 +14,7 @@ export function HeroSun() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 flex justify-center overflow-visible"
+      className="pointer-events-none absolute inset-x-0 top-0 z-0 flex justify-center overflow-visible"
     >
       <motion.div
         style={

@@ -90,7 +90,7 @@ export function SplitFeatures() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">Passes always LIVE!</p>
-                  <p className="text-xs text-muted">
+                  <p className="text-[13px] text-[#a0a2ad]">
                     HMAC time-window verified on server before admitting attendee
                   </p>
                 </div>
@@ -105,7 +105,7 @@ export function SplitFeatures() {
                       : { transform: 'perspective(900px) rotateX(18deg) rotateZ(-4deg)' }
                   }
                 >
-                  <div className="flex items-center justify-between text-[11px] text-muted pb-3 border-b border-border">
+                  <div className="flex items-center justify-between text-[13px] text-[#a0a2ad] pb-3 border-b border-border">
                     <span>Events &middot; Check-in</span>
                     <span>Live scanner</span>
                   </div>
@@ -122,13 +122,13 @@ export function SplitFeatures() {
                         : { transform: 'perspective(900px) rotateX(10deg) rotateZ(-6deg)' }
                     }
                   >
-                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.06em]">
+                    <div className="flex items-center justify-between text-[13px] font-semibold uppercase tracking-[0.06em]">
                       <span>Rotating Pass</span>
                       <span>30s Window</span>
                     </div>
                     <div className="mt-3 flex items-end justify-between">
                       <div>
-                        <p className="text-[11px] font-medium opacity-85">Door Verification</p>
+                        <p className="text-[13px] font-medium opacity-85">Door Verification</p>
                         <p className="text-lg font-bold tracking-tight">HMAC-SHA256</p>
                       </div>
                       <QrCode className="w-8 h-8 opacity-90" strokeWidth={1.75} />
@@ -186,29 +186,29 @@ export function SplitFeatures() {
         >
           <div className="relative rounded-[24px] border border-border bg-[linear-gradient(180deg,#121117_0%,#09080c_100%)] p-6 sm:p-9 overflow-hidden shadow-card space-y-4">
             <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.06em] text-muted">
+              <div className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.06em] text-[#a0a2ad]">
                 <CreditCard className="w-4 h-4 text-accent" strokeWidth={1.75} />
                 <span>Append-Only Ledger</span>
               </div>
-              <Badge variant="accent">Double-Entry</Badge>
+              <Badge variant="accent" className="text-[13px]">Double-Entry</Badge>
             </div>
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between rounded-[14px] border border-border bg-surface-raised px-4 py-3 text-sm">
                 <div>
                   <p className="font-medium text-foreground">DEBIT &middot; Buyer Checkout</p>
-                  <p className="text-xs text-muted">Unique Razorpay payment ID</p>
+                  <p className="text-[13px] text-[#a0a2ad]">Unique Razorpay payment ID</p>
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-accent-soft">
+                <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-accent-soft">
                   Integer paise
                 </span>
               </div>
               <div className="flex items-center justify-between rounded-[14px] border border-border bg-surface-raised px-4 py-3 text-sm">
                 <div>
                   <p className="font-medium text-foreground">CREDIT &middot; Club Event Pool</p>
-                  <p className="text-xs text-muted">Balanced transactionId row</p>
+                  <p className="text-[13px] text-[#a0a2ad]">Balanced transactionId row</p>
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.06em] text-success">
+                <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-success">
                   Immutable row
                 </span>
               </div>

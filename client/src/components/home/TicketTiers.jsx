@@ -83,9 +83,9 @@ export function TicketTiers() {
               <CardHeader className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle>{tier.name}</CardTitle>
-                  {tier.badge && <Badge variant="accent">{tier.badge}</Badge>}
+                  {tier.badge && <Badge variant="accent" className="text-[13px]">{tier.badge}</Badge>}
                 </div>
-                <p className="text-xs font-medium uppercase tracking-[0.06em] text-accent-soft">
+                <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-accent-soft">
                   {tier.priceLabel}
                 </p>
                 <CardDescription>{tier.subtitle}</CardDescription>

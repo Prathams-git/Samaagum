@@ -101,7 +101,7 @@ export function HomePage() {
               {/* C1: Small badge pill above headline (after navbar at 300ms -> 450ms) */}
               {prefersReduced ? (
                 <div>
-                  <Badge variant="accent" className="px-3 py-1 text-xs">
+                  <Badge variant="accent" className="px-3 py-1 text-[13px]">
                     Campus Beta &middot; v0.1
                   </Badge>
                 </div>
@@ -111,7 +111,7 @@ export function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.45, ease: 'easeOut' }}
                 >
-                  <Badge variant="accent" className="px-3 py-1 text-xs">
+                  <Badge variant="accent" className="px-3 py-1 text-[13px]">
                     Campus Beta &middot; v0.1
                   </Badge>
                 </motion.div>

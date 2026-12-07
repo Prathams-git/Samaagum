@@ -54,11 +54,11 @@ export function BentoGrid() {
               <div className="rounded-[14px] border border-border bg-[#0b0a0e] p-3 space-y-2 overflow-hidden">
                 {prefersReduced ? (
                   <div className="flex items-center justify-between gap-2 rounded-[10px] bg-gradient-to-r from-[#f06107] to-[#f1905b] px-3 py-2 text-[#07080d] shadow-[0_0_24px_-4px_rgba(240,97,7,0.65)]">
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-2 text-[13px] font-semibold">
                       <span className="h-2 w-2 rounded-full bg-[#07080d]" />
                       <span>Early-Bird Wave</span>
                     </span>
-                    <span className="text-[11px] font-semibold">Active</span>
+                    <span className="text-[13px] font-semibold">Active</span>
                   </div>
                 ) : (
                   <motion.div
@@ -68,20 +68,20 @@ export function BentoGrid() {
                     transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center justify-between gap-2 rounded-[10px] bg-gradient-to-r from-[#f06107] to-[#f1905b] px-3 py-2 text-[#07080d] shadow-[0_0_24px_-4px_rgba(240,97,7,0.65)]"
                   >
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-2 text-[13px] font-semibold">
                       <span className="status-dot-pulse h-2 w-2 rounded-full bg-[#07080d]" />
                       <span>Early-Bird Wave</span>
                     </span>
-                    <span className="text-[11px] font-semibold">Active</span>
+                    <span className="text-[13px] font-semibold">Active</span>
                   </motion.div>
                 )}
 
-                <div className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised px-3 py-2 text-xs text-muted">
+                <div className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised px-3 py-2 text-[13px] text-[#a0a2ad]">
                   <span className="inline-flex items-center gap-1.5">
                     <Ticket className="w-3.5 h-3.5 text-muted" strokeWidth={1.75} />
                     <span>Free RSVP &middot; VIP Pass</span>
                   </span>
-                  <span className="text-[11px]">Cap enforced</span>
+                  <span className="text-[13px]">Cap enforced</span>
                 </div>
               </div>
             </CardContent>
@@ -100,18 +100,20 @@ export function BentoGrid() {
             </CardHeader>
             <CardContent>
               <div className="rounded-[14px] border border-border bg-[#0b0a0e] p-3.5 space-y-3">
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.06em] text-muted">
+                <div className="flex items-center justify-between text-[13px] uppercase tracking-[0.06em] text-[#a0a2ad]">
                   <span className="inline-flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-accent" strokeWidth={1.75} />
                     <span>Role Access</span>
                   </span>
-                  <span className="text-[11px] text-accent-soft">DB verified</span>
+                  <span className="text-[13px] text-accent-soft normal-case tracking-normal">
+                    DB verified
+                  </span>
                 </div>
                 <div className="flex items-end justify-between gap-3">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="admin">ADMIN</Badge>
-                    <Badge variant="host">HOST</Badge>
-                    <Badge variant="member">MEMBER</Badge>
+                    <Badge variant="admin" className="text-[13px]">ADMIN</Badge>
+                    <Badge variant="host" className="text-[13px]">HOST</Badge>
+                    <Badge variant="member" className="text-[13px]">MEMBER</Badge>
                   </div>
                   <svg width="78" height="28" viewBox="0 0 78 28" fill="none" aria-hidden="true">
                     <defs>
@@ -182,7 +184,7 @@ export function BentoGrid() {
             <CardHeader className="pt-6">
               <div className="flex items-center justify-between gap-2">
                 <CardTitle className="text-lg">Rotating 30s QR Passes</CardTitle>
-                <Badge variant="accent">HMAC-SHA256</Badge>
+                <Badge variant="accent" className="text-[13px]">HMAC-SHA256</Badge>
               </div>
               <CardDescription>
                 Each pass generates a fresh QR code every 30 seconds so screenshots cannot be reused
@@ -199,7 +201,7 @@ export function BentoGrid() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <CardTitle className="text-lg">AI Event Assistant</CardTitle>
-                  <Badge variant="accent">Gemini</Badge>
+                  <Badge variant="accent" className="text-[13px]">Gemini</Badge>
                 </div>
                 <CardDescription>
                   Describe an event in one plain sentence and get a structured draft with schedule,
@@ -207,7 +209,7 @@ export function BentoGrid() {
                 </CardDescription>
               </div>
 
-              <div className="pt-4 flex items-center gap-2 text-xs text-muted">
+              <div className="pt-4 flex items-center gap-2 text-[13px] text-[#a0a2ad]">
                 <Sparkles className="w-4 h-4 text-accent" strokeWidth={1.75} />
                 <span>One-sentence event drafting</span>
               </div>
@@ -220,10 +222,10 @@ export function BentoGrid() {
                     prefersReduced ? (
                       <li
                         key={item.name}
-                        className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised/80 px-3 py-1.5 text-xs"
+                        className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised/80 px-3 py-1.5 text-[13px]"
                       >
                         <span className="font-medium text-foreground truncate">{item.name}</span>
-                        <span className="text-[11px] text-muted shrink-0">{item.meta}</span>
+                        <span className="text-[13px] text-[#a0a2ad] shrink-0">{item.meta}</span>
                       </li>
                     ) : (
                       <motion.li
@@ -232,10 +234,10 @@ export function BentoGrid() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.45, delay: 0.15 + idx * 0.1, ease: 'easeOut' }}
-                        className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised/80 px-3 py-1.5 text-xs"
+                        className="flex items-center justify-between gap-2 rounded-[10px] border border-border bg-surface-raised/80 px-3 py-1.5 text-[13px]"
                       >
                         <span className="font-medium text-foreground truncate">{item.name}</span>
-                        <span className="text-[11px] text-muted shrink-0">{item.meta}</span>
+                        <span className="text-[13px] text-[#a0a2ad] shrink-0">{item.meta}</span>
                       </motion.li>
                     )
                   )}
@@ -274,10 +276,10 @@ export function BentoGrid() {
                   <MessageSquare className="w-5 h-5 text-accent" strokeWidth={1.75} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-foreground">Socket.IO Rooms</p>
-                  <p className="text-[11px] text-muted">Club &amp; ticket gated</p>
+                  <p className="text-[13px] font-medium text-foreground">Socket.IO Rooms</p>
+                  <p className="text-[13px] text-[#a0a2ad]">Club &amp; ticket gated</p>
                 </div>
-                <Badge variant="success">Live</Badge>
+                <Badge variant="success" className="text-[13px]">Live</Badge>
               </div>
             </CardContent>
           </Card>
@@ -296,19 +298,19 @@ export function BentoGrid() {
             </CardHeader>
             <CardContent>
               <div className="rounded-[14px] border border-border bg-[#0b0a0e] p-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-muted">
+                <div className="flex items-center gap-2 text-[13px] text-[#a0a2ad]">
                   <Bell className="w-4 h-4 text-accent shrink-0" strokeWidth={1.75} />
                   <span>Scheduled pre-event notifications</span>
                   <Lock className="w-3.5 h-3.5 text-muted ml-2 shrink-0" strokeWidth={1.75} />
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-full border border-border bg-surface-raised px-3 py-1 text-xs text-muted tabular-nums">
+                  <span className="rounded-full border border-border bg-surface-raised px-3 py-1 text-[13px] text-[#a0a2ad] tabular-nums">
                     60m before
                   </span>
-                  <span className="rounded-full border border-border bg-surface-raised px-3 py-1 text-xs text-muted tabular-nums">
+                  <span className="rounded-full border border-border bg-surface-raised px-3 py-1 text-[13px] text-[#a0a2ad] tabular-nums">
                     30m before
                   </span>
-                  <span className="rounded-full border border-accent/45 bg-accent/20 px-3 py-1 text-xs font-medium text-accent-soft tabular-nums">
+                  <span className="rounded-full border border-accent/45 bg-accent/20 px-3 py-1 text-[13px] font-medium text-accent-soft tabular-nums">
                     10m before
                   </span>
                 </div>
