@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   Calendar,
@@ -158,38 +157,22 @@ function QuickActionTile({ tile, user }) {
 /**
  * D: Solid, opaque Quick Actions panel replacing the old fake-metrics dashboard mockup.
  * - Opaque background gradient (#0f0e11 -> #0b0a0e) and z-20 above HeroSun (z-0) so the sun never shows through.
- * - C4: scroll-linked 3D tilt (rotateX 20deg -> 0deg, scale 0.92 -> 1) on the solid shell,
- *   and opacity 0.6 -> 1 on the inner content wrapper so the panel background remains 100% opaque.
+ * - C4: CSS scroll-driven 3D tilt (rotateX 20deg -> 0deg, scale 0.92 -> 1) on the solid shell with no opacity animation.
  * - Has a 1px orange-to-transparent top border and overlaps the lower part of the visible HeroSun disc.
  */
 export function HeroMockup({ scrollLinked = true }) {
   const { user } = useAuth();
-  const containerRef = useRef(null);
-  const prefersReduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 95%', 'center 52%'],
-  });
-
-  const rotateX = useTransform(scrollYProgress, [0, 1], [20, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
-
-  const useTilt = scrollLinked && !prefersReduced;
 
   return (
-    <div
-      ref={containerRef}
-      className="relative z-20 mx-auto w-full max-w-[1000px]"
-      style={useTilt ? { perspective: 1200 } : undefined}
-    >
-      <motion.div
+    <div className="relative z-20 mx-auto w-full max-w-[1000px]">
+      <div
         style={{
           background: 'linear-gradient(180deg, #0f0e11 0%, #0b0a0e 100%)',
-          ...(useTilt ? { rotateX, scale, transformStyle: 'preserve-3d' } : {}),
         }}
-        className="relative isolate rounded-[20px] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_90px_-24px_rgba(0,0,0,0.98)] overflow-hidden"
+        className={cn(
+          'relative isolate rounded-[20px] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_90px_-24px_rgba(0,0,0,0.98)] overflow-hidden',
+          scrollLinked && 'hero-panel-tilt'
+        )}
       >
         {/* Requirement A: 1px top border with orange-to-transparent gradient */}
         <div
@@ -201,7 +184,7 @@ export function HeroMockup({ scrollLinked = true }) {
           }}
         />
 
-        <motion.div style={useTilt ? { opacity: contentOpacity } : undefined}>
+        <div>
           {/* Welcome header row (no duplicate Samaagum wordmark) */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-border bg-[#0f0e11]">
             <div className="flex items-center gap-3 text-left">
@@ -284,8 +267,8 @@ export function HeroMockup({ scrollLinked = true }) {
               </Card>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 }

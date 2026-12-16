@@ -128,6 +128,41 @@
     contain: layout paint;
   }
 
+  .hero-contain {
+    isolation: isolate;
+    contain: paint;
+  }
+
+  /* CSS scroll-driven hero animations with static final-state fallback */
+  .hero-text-scroll {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-panel-tilt {
+    transform: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .hero-text-scroll {
+      will-change: transform, opacity;
+      animation-name: hero-text-scroll;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 600px;
+    }
+
+    .hero-panel-tilt {
+      will-change: transform;
+      animation-name: hero-panel-tilt;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 2% cover 48%;
+    }
+  }
+
   /* Continuous GPU-only CSS loops (transform & opacity only) */
   .marquee-track {
     display: flex;
@@ -168,6 +203,11 @@
   .cta-bar-pulse {
     will-change: opacity;
     animation: cta-bar-pulse 3.2s ease-in-out infinite;
+  }
+
+  .sun-crest-pulse {
+    will-change: opacity;
+    animation: sun-crest-pulse 6s ease-in-out infinite;
   }
 }
 
@@ -241,6 +281,36 @@
   }
   50% {
     opacity: 1;
+  }
+}
+
+@keyframes sun-crest-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes hero-text-scroll {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -60px, 0) scale(0.96);
+  }
+}
+
+@keyframes hero-panel-tilt {
+  from {
+    transform: perspective(1200px) rotateX(20deg) scale(0.92);
+  }
+  to {
+    transform: perspective(1200px) rotateX(0deg) scale(1);
   }
 }
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Bell,
   Calendar,
@@ -40,12 +40,6 @@ export function HomePage() {
   const prefersReduced = useReducedMotion();
   const footerRef = useRef(null);
   const contentRef = useRef(null);
-
-  // C3: Hero scroll fade/rise/scale over first 600px
-  const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
-  const heroY = useTransform(scrollY, [0, 600], [0, -60]);
-  const heroScale = useTransform(scrollY, [0, 600], [1, 0.96]);
 
   useEffect(() => {
     if (!location.hash) return;
@@ -87,17 +81,10 @@ export function HomePage() {
       {/* C13: Opaque z-10 content wrapper sliding over z-0 fixed footer */}
       <div ref={contentRef} className="relative z-10 bg-background overflow-x-clip">
         {/* HERO WITH LAYERED PLANET-ECLIPSE SUN & QUICK ACTIONS PANEL */}
-        <section className="section-contain relative overflow-hidden pt-10 sm:pt-14 pb-20 sm:pb-28">
+        <section className="hero-contain relative overflow-clip pt-10 sm:pt-14 pb-20 sm:pb-28">
           <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
-            {/* Hero text sits cleanly ABOVE the sun crest; C3 scroll transform */}
-            <motion.div
-              style={
-                prefersReduced
-                  ? undefined
-                  : { opacity: heroOpacity, y: heroY, scale: heroScale }
-              }
-              className="relative z-20 max-w-3xl mx-auto space-y-5"
-            >
+            {/* Hero text sits cleanly ABOVE the sun crest; CSS scroll-driven transform & opacity */}
+            <div className="hero-text-scroll relative z-20 max-w-3xl mx-auto space-y-5">
               {/* C1: Small badge pill above headline (after navbar at 300ms -> 450ms) */}
               {prefersReduced ? (
                 <div>
@@ -184,7 +171,7 @@ export function HomePage() {
                   </a>
                 </motion.div>
               )}
-            </motion.div>
+            </div>
 
             {/* A: Sun crest sits ~40px (mt-10) below the buttons; Quick Actions panel overlaps lower disc */}
             <div className="relative mt-10 pt-24 sm:pt-32">
